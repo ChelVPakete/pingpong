@@ -1,4 +1,5 @@
 from pygame import *
+from random import randint
 
 back = (6,158,77)
 mw = display.set_mode((700,500))
@@ -30,10 +31,32 @@ class Player(GameSprite):
             self.rect.y -= self.speed
         if keys[K_DOWN] and self.rect.y < 500:
             self.rect.y += self.speed
+
+way = randint(1,2)
+way2 = randint(1,2)
+class Ball(GameSprite):
+    global way
+    global way2
+    def update(self,way,way2):
+        if way == 1:
+            self.rect.x += self.speed
+        if way2 == 1:
+            self.rect.y += self.speed
+        if way == 2:
+            self.rect.x -= self.speed
+        if way2 == 2:
+            self.rect.y -= self.speed
+        if self.rect.y >= 10:
+            way2 = 2
+        if self.rect.y >= 400:
+            way2 = 1
+
         
 player1 = Player(5,250,'platform.png',4,50,150)
 
 player2 = Player(640,250,'platform2.png',4,50,150)
+
+ball = Ball(350,250,'ball.png',1,60,60)
 
 game = True
 while game:
@@ -45,5 +68,7 @@ while game:
     player1.update()
     player2.reset()
     player2.update2()
+    ball.reset()
+    ball.update(way,way2)
     display.update()
     clock.tick(60)
