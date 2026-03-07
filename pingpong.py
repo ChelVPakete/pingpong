@@ -32,24 +32,35 @@ class Player(GameSprite):
         if keys[K_DOWN] and self.rect.y < 500:
             self.rect.y += self.speed
 
-way = randint(1,2)
-way2 = randint(1,2)
+
+way = randint(1,4)
 class Ball(GameSprite):
-    global way
-    global way2
-    def update(self,way,way2):
+    def update(self):
+        global way
         if way == 1:
             self.rect.x += self.speed
-        if way2 == 1:
             self.rect.y += self.speed
+            print('1')
         if way == 2:
             self.rect.x -= self.speed
-        if way2 == 2:
+            self.rect.y += self.speed
+            print('2')
+        if way == 3:
+            self.rect.x += self.speed
             self.rect.y -= self.speed
-        if self.rect.y >= 10:
-            way2 = 2
-        if self.rect.y >= 400:
-            way2 = 1
+            print('3')
+        if way == 4:
+            self.rect.x -= self.speed
+            self.rect.y -= self.speed
+            print('4')
+        if self.rect.y < 5 and self.rect.x > 350:
+            way = 1
+        if self.rect.y > 450 and self.rect.x > 350:
+            way = 3
+        if self.rect.y < 5 and self.rect.x < 350:
+            way = 2
+        if self.rect.y > 450 and self.rect.x < 350:
+            way = 4
 
         
 player1 = Player(5,250,'platform.png',4,50,150)
@@ -69,6 +80,10 @@ while game:
     player2.reset()
     player2.update2()
     ball.reset()
-    ball.update(way,way2)
+    ball.update()
+    if sprite.collide_rect(player1,ball):
+        way = randint(1,3)
+    if sprite.collide_rect(player2,ball):
+        way = randint(2,4)
     display.update()
     clock.tick(60)
